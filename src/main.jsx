@@ -1,0 +1,368 @@
+import React, { Suspense, memo, useMemo, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Float, OrbitControls, Stars } from '@react-three/drei';
+import { motion } from 'framer-motion';
+import {
+  ArrowUpRight,
+  Award,
+  BriefcaseBusiness,
+  Code2,
+  Database,
+  GraduationCap,
+  Github,
+  Linkedin,
+  Mail,
+  Menu,
+  Phone,
+  Sparkles,
+  Store,
+  X
+} from 'lucide-react';
+import './styles.css';
+
+const profile = {
+  name: 'Pawan Indrabhan Shinde',
+  role: 'Computer Engineering Student and Full-Stack Developer',
+  email: 'shindepawan333@gmail.com',
+  phone: '7218396553',
+  linkedin: 'https://www.linkedin.com/in/pawan-shinde-ab9a14280/',
+  github: 'https://github.com/Pawanshinde1',
+  summary:
+    'I build clean full-stack web apps, AI-assisted workflows, and data-driven dashboards with React, Java, Python, SQL, and modern backend foundations.'
+};
+
+const navItems = ['skills', 'experience', 'projects', 'education', 'contact'];
+
+const heroStats = [
+  { value: '8.17', label: 'B.Tech CGPA' },
+  { value: '81%', label: 'Diploma score' },
+  { value: '3+', label: 'Major projects' }
+];
+
+const skills = [
+  { title: 'Languages', icon: Code2, items: ['Java', 'SQL', 'C', 'C++', 'Python'] },
+  { title: 'Frontend', icon: Sparkles, items: ['HTML', 'CSS', 'React.js'] },
+  { title: 'Databases', icon: Database, items: ['MySQL', 'PostgreSQL'] },
+  { title: 'Fundamentals', icon: BriefcaseBusiness, items: ['OOP', 'DBMS', 'Operating Systems'] }
+];
+
+const education = [
+  {
+    school: 'MIT Academy of Engineering, Pune',
+    detail: 'Bachelor of Technology, Computer Engineering',
+    year: '2024 - 2027',
+    score: 'CGPA: 8.17/10'
+  },
+  {
+    school: 'Government Polytechnic Pune',
+    detail: 'Diploma in Computer Engineering',
+    year: '2021 - 2024',
+    score: 'Percentage: 81%'
+  },
+  {
+    school: 'New English School & Junior College, Parner',
+    detail: 'SSC',
+    year: '2020 - 2021',
+    score: 'Percentage: 94.4%'
+  }
+];
+
+const projects = [
+  {
+    title: 'Online Pharmacy Store',
+    type: 'Featured project',
+    icon: Store,
+    stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Stripe-ready UX'],
+    text:
+      'A modern pharmacy storefront concept with medicine browsing, cart flow, prescription upload, category filters, order tracking, and admin-ready inventory patterns.',
+    accent: 'green'
+  },
+  {
+    title: 'AI-Powered Awareness and Record System',
+    type: 'AI platform',
+    icon: Sparkles,
+    stack: ['React.js', 'Node.js', 'PostgreSQL', 'Python'],
+    text:
+      'Full-stack platform with role-based access, AI-assisted guidance, QR-based records, secure digital profiles, REST APIs, and real-time notification features.',
+    accent: 'blue'
+  },
+  {
+    title: 'Smart Traffic and Air Quality Prediction System',
+    type: 'Machine learning dashboard',
+    icon: Database,
+    stack: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'OpenCV', 'YOLO', 'Streamlit'],
+    text:
+      'Real-time prediction system using machine learning and computer vision, with EDA, vehicle detection, Random Forest, KNN, K-Means, and a monitoring dashboard.',
+    accent: 'amber'
+  }
+];
+
+const experience = {
+  company: 'Innovatus Technologies',
+  role: 'Software Developer Intern',
+  period: 'Jun 2023 - Jul 2023',
+  bullets: [
+    'Developed and maintained a Java and MySQL management application.',
+    'Focused on record management, secure data access, JDBC integration, and database operations.',
+    'Collaborated with team members to resolve technical issues during development.'
+  ]
+};
+
+const certifications = [
+  'AWS Academy Graduate - Cloud Foundations, AWS Academy',
+  'CCNA - Introduction to Networks, Cisco Networking Academy'
+];
+
+function HeroModel() {
+  const group = useRef();
+  const orbit = useRef();
+  const cubeA = useRef();
+  const cubeB = useRef();
+
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime();
+    group.current.rotation.y = Math.sin(t * 0.28) * 0.24;
+    group.current.rotation.x = Math.sin(t * 0.22) * 0.08;
+    group.current.position.y = Math.sin(t * 0.7) * 0.1;
+    orbit.current.rotation.y = t * 0.42;
+    orbit.current.rotation.z = Math.sin(t * 0.35) * 0.28;
+    cubeA.current.rotation.x = t * 0.85;
+    cubeA.current.rotation.y = t * 0.55;
+    cubeB.current.rotation.x = -t * 0.65;
+    cubeB.current.rotation.z = t * 0.75;
+  });
+
+  return (
+    <group ref={group}>
+      <Float speed={1.65} rotationIntensity={0.28} floatIntensity={0.85}>
+        <mesh position={[0, -0.18, 0]} rotation={[-0.2, 0, 0]} castShadow>
+          <boxGeometry args={[2.9, 1.72, 0.12]} />
+          <meshStandardMaterial color="#101827" metalness={0.55} roughness={0.22} />
+        </mesh>
+        <mesh position={[0, -0.12, 0.095]} rotation={[-0.2, 0, 0]}>
+          <boxGeometry args={[2.38, 1.22, 0.04]} />
+          <meshStandardMaterial color="#07111f" emissive="#0f172a" emissiveIntensity={0.5} />
+        </mesh>
+        <mesh position={[-0.62, 0.18, 0.15]}>
+          <boxGeometry args={[0.82, 0.055, 0.055]} />
+          <meshStandardMaterial color="#34d399" emissive="#34d399" emissiveIntensity={0.85} />
+        </mesh>
+        <mesh position={[-0.48, -0.02, 0.15]}>
+          <boxGeometry args={[0.54, 0.055, 0.055]} />
+          <meshStandardMaterial color="#34d399" emissive="#34d399" emissiveIntensity={0.85} />
+        </mesh>
+        <mesh position={[-0.72, -0.22, 0.15]}>
+          <boxGeometry args={[0.38, 0.055, 0.055]} />
+          <meshStandardMaterial color="#34d399" emissive="#34d399" emissiveIntensity={0.85} />
+        </mesh>
+        <mesh position={[0.56, 0.16, 0.15]}>
+          <boxGeometry args={[0.66, 0.12, 0.055]} />
+          <meshStandardMaterial color="#f59e0b" emissive="#f59e0b" emissiveIntensity={0.55} />
+        </mesh>
+        <mesh position={[0.56, -0.08, 0.15]}>
+          <boxGeometry args={[0.66, 0.12, 0.055]} />
+          <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={0.58} />
+        </mesh>
+        <mesh position={[0.56, -0.32, 0.15]}>
+          <boxGeometry args={[0.66, 0.12, 0.055]} />
+          <meshStandardMaterial color="#22c55e" emissive="#22c55e" emissiveIntensity={0.5} />
+        </mesh>
+        <mesh position={[0, -1.02, -0.1]} rotation={[0.22, 0, 0]} receiveShadow>
+          <boxGeometry args={[2.6, 0.22, 0.82]} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.35} roughness={0.26} />
+        </mesh>
+        <mesh position={[0, -0.88, 0.33]} rotation={[0.22, 0, 0]}>
+          <boxGeometry args={[0.78, 0.035, 0.36]} />
+          <meshStandardMaterial color="#475569" metalness={0.2} roughness={0.35} />
+        </mesh>
+        <group ref={orbit}>
+          <mesh ref={cubeA} position={[1.72, 0.38, 0.18]}>
+            <octahedronGeometry args={[0.22, 0]} />
+            <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={0.35} />
+          </mesh>
+          <mesh ref={cubeB} position={[-1.62, 0.55, -0.12]}>
+            <icosahedronGeometry args={[0.18, 0]} />
+            <meshStandardMaterial color="#22c55e" emissive="#22c55e" emissiveIntensity={0.35} />
+          </mesh>
+          <mesh position={[0, 0.05, -0.08]}>
+            <torusGeometry args={[1.9, 0.012, 12, 128]} />
+            <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={0.55} />
+          </mesh>
+        </group>
+      </Float>
+    </group>
+  );
+}
+
+function Scene() {
+  return (
+    <Canvas camera={{ position: [0, 0, 5.4], fov: 44 }} shadows>
+      <ambientLight intensity={0.55} />
+      <directionalLight position={[4, 5, 6]} intensity={1.6} castShadow />
+      <pointLight position={[-3, -2, 3]} color="#00d4ff" intensity={2.1} />
+      <pointLight position={[3, 1, 2]} color="#a855f7" intensity={1.6} />
+      <Stars radius={80} depth={30} count={1100} factor={3} saturation={0} fade speed={0.45} />
+      <Suspense fallback={null}>
+        <HeroModel />
+      </Suspense>
+      <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={1.1} maxPolarAngle={2.05} />
+    </Canvas>
+  );
+}
+
+const Section = memo(function Section({ id, eyebrow, title, children }) {
+  return (
+    <section id={id} className="section">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.55 }}
+      >
+        <p className="eyebrow">{eyebrow}</p>
+        <h2>{title}</h2>
+        {children}
+      </motion.div>
+    </section>
+  );
+});
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const links = useMemo(
+    () =>
+      navItems.map((item) => (
+        <a key={item} href={`#${item}`} onClick={() => setOpen(false)}>
+          {item}
+        </a>
+      )),
+    []
+  );
+
+  return (
+    <header className="site-header">
+      <a className="brand" href="#top">PS</a>
+      <nav className={open ? 'nav open' : 'nav'}>{links}</nav>
+      <button className="icon-button menu-button" type="button" onClick={() => setOpen((value) => !value)} aria-label="Toggle navigation">
+        {open ? <X size={20} /> : <Menu size={20} />}
+      </button>
+    </header>
+  );
+}
+
+function App() {
+  return (
+    <main id="top">
+      <Header />
+      <section className="hero">
+        <div className="hero-copy">
+          <motion.p className="eyebrow" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+            Portfolio / Full-stack development
+          </motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+            {profile.name}
+          </motion.h1>
+          <motion.p className="hero-summary" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+            {profile.summary}
+          </motion.p>
+          <motion.div className="hero-actions" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+            <a className="primary-action" href="#projects">
+              View projects <ArrowUpRight size={18} />
+            </a>
+            <a className="secondary-action" href={`mailto:${profile.email}`}>
+              Contact me
+            </a>
+          </motion.div>
+          <motion.div className="hero-stats" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+            {heroStats.map((item) => (
+              <div key={item.label}>
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+        <div className="hero-stage" aria-label="Interactive 3D developer workstation model">
+          <Scene />
+        </div>
+      </section>
+
+      <Section id="skills" eyebrow="Toolkit" title="Skills built for useful products">
+        <div className="skill-grid">
+          {skills.map(({ title, icon: Icon, items }) => (
+            <article className="skill-card" key={title}>
+              <Icon size={24} />
+              <h3>{title}</h3>
+              <div className="pill-row">
+                {items.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="experience" eyebrow="Experience" title="Software engineering foundation">
+        <article className="experience-panel">
+          <div>
+            <p>{experience.period}</p>
+            <h3>{experience.role}</h3>
+            <strong>{experience.company}</strong>
+          </div>
+          <ul>
+            {experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+          </ul>
+        </article>
+      </Section>
+
+      <Section id="projects" eyebrow="Selected work" title="Projects with product thinking">
+        <div className="project-grid">
+          {projects.map(({ title, type, icon: Icon, stack, text, accent }) => (
+            <article className={`project-card ${accent}`} key={title}>
+              <div className="project-top">
+                <Icon size={27} />
+                <span>{type}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <div className="stack">
+                {stack.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="education" eyebrow="Learning path" title="Education and certifications">
+        <div className="timeline">
+          {education.map((item) => (
+            <article className="timeline-item" key={item.school}>
+              <GraduationCap size={22} />
+              <div>
+                <p>{item.year}</p>
+                <h3>{item.school}</h3>
+                <span>{item.detail} / {item.score}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="cert-list">
+          {certifications.map((cert) => (
+            <div key={cert}><Award size={19} /> {cert}</div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="contact" eyebrow="Contact" title="Let's build the next useful thing">
+        <div className="contact-panel">
+          <a href={`mailto:${profile.email}`}><Mail size={20} /> {profile.email}</a>
+          <a href={`tel:${profile.phone}`}><Phone size={20} /> {profile.phone}</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} /> LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noreferrer"><Github size={20} /> GitHub</a>
+        </div>
+      </Section>
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
