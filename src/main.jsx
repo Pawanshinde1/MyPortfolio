@@ -1,4 +1,4 @@
-import React, { Suspense, memo, useMemo, useRef, useState } from 'react';
+import React, { Suspense, memo, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, OrbitControls, Stars } from '@react-three/drei';
@@ -11,6 +11,7 @@ import {
   Database,
   ExternalLink,
   FileBadge,
+  Gamepad2,
   GraduationCap,
   Github,
   Linkedin,
@@ -19,6 +20,7 @@ import {
   Phone,
   Sparkles,
   Store,
+  Workflow,
   X
 } from 'lucide-react';
 import './styles.css';
@@ -30,6 +32,7 @@ const profile = {
   phone: '7218396553',
   linkedin: 'https://www.linkedin.com/in/pawan-shinde-ab9a14280/',
   github: 'https://github.com/Pawanshinde1',
+  resume: '/resume/pawans_resume.pdf',
   summary:
     'I build clean full-stack web apps, AI-assisted workflows, and data-driven dashboards with React, Java, Python, SQL, and modern backend foundations.'
 };
@@ -48,6 +51,19 @@ const skills = [
   { title: 'Databases', icon: Database, items: ['MySQL', 'PostgreSQL'] },
   { title: 'Fundamentals', icon: BriefcaseBusiness, items: ['OOP', 'DBMS', 'Operating Systems'] }
 ];
+
+const skillLogos = {
+  Java: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg',
+  SQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg',
+  C: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg',
+  'C++': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg',
+  Python: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
+  HTML: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
+  CSS: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
+  'React.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+  MySQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
+  PostgreSQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg'
+};
 
 const education = [
   {
@@ -72,15 +88,6 @@ const education = [
 
 const projects = [
   {
-    title: 'Online Pharmacy Store',
-    type: 'Featured project',
-    icon: Store,
-    stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Stripe-ready UX'],
-    text:
-      'A modern pharmacy storefront concept with medicine browsing, cart flow, prescription upload, category filters, order tracking, and admin-ready inventory patterns.',
-    accent: 'green'
-  },
-  {
     title: 'AI-Powered Awareness and Record System',
     type: 'AI platform',
     icon: Sparkles,
@@ -97,6 +104,42 @@ const projects = [
     text:
       'Real-time prediction system using machine learning and computer vision, with EDA, vehicle detection, Random Forest, KNN, K-Means, and a monitoring dashboard.',
     accent: 'amber'
+  },
+  {
+    title: 'Secure Data Access in Healthcare System',
+    type: 'Healthcare platform',
+    icon: Database,
+    stack: ['Java', 'Java Swing', 'SQL', 'JDBC', 'MySQL'],
+    text:
+      'A Java-based healthcare record management system focused on secure patient data access, desktop UI workflows with Java Swing, SQL database operations, JDBC connectivity, and controlled record handling.',
+    accent: 'green'
+  },
+  {
+    title: 'Edulink-Docker-AllInOne',
+    type: 'Containerized web app',
+    icon: Workflow,
+    stack: ['Java', 'Spring', 'Hibernate', 'React.js', 'HTML', 'CSS', 'Javascript', 'MySQL'],
+    text:
+      'A web-based application using Java technologies and React for the frontend, with responsive UI components, API integration, modular architecture, database connectivity, version control, and deployment concepts in a containerized environment.',
+    accent: 'blue'
+  },
+  {
+    title: 'Online Pharmacy Store',
+    type: 'Featured project',
+    icon: Store,
+    stack: ['HTML', 'CSS', 'Javascript', 'MySQL', 'Node.js'],
+    text:
+      'A modern pharmacy storefront concept with medicine browsing, cart flow, prescription upload, category filters, order tracking, and admin-ready inventory patterns.',
+    accent: 'amber'
+  },
+  {
+    title: 'Guess the Word Game',
+    type: 'Python game',
+    icon: Gamepad2,
+    stack: ['Python', 'Tkinter'],
+    text:
+      'A fun and interactive word guessing game built with Python and Tkinter. Players select categories like animals, body parts, colours, fruits, shapes, vegetables, or vehicles, then guess the hidden word while improving vocabulary and memory.',
+    accent: 'green'
   }
 ];
 
@@ -246,6 +289,38 @@ const Section = memo(function Section({ id, eyebrow, title, children }) {
   );
 });
 
+function useTypewriterText(text) {
+  const [displayText, setDisplayText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const isComplete = displayText === text && !isDeleting;
+    const isEmpty = displayText === '' && isDeleting;
+    const delay = isComplete ? 1500 : isEmpty ? 450 : isDeleting ? 24 : 42;
+
+    const timer = window.setTimeout(() => {
+      if (isComplete) {
+        setIsDeleting(true);
+        return;
+      }
+
+      if (isEmpty) {
+        setIsDeleting(false);
+        return;
+      }
+
+      setDisplayText((currentText) => {
+        const nextLength = isDeleting ? currentText.length - 1 : currentText.length + 1;
+        return text.slice(0, Math.max(0, nextLength));
+      });
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [displayText, isDeleting, text]);
+
+  return displayText;
+}
+
 function Certificates() {
   const [activeCertificate, setActiveCertificate] = useState(certifications[0]);
 
@@ -311,7 +386,12 @@ function Header() {
   return (
     <header className="site-header">
       <a className="brand" href="#top">PS</a>
-      <nav className={open ? 'nav open' : 'nav'}>{links}</nav>
+      <nav className={open ? 'nav open' : 'nav'}>
+        {links}
+        <a href={profile.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+          resume
+        </a>
+      </nav>
       <button className="icon-button menu-button" type="button" onClick={() => setOpen((value) => !value)} aria-label="Toggle navigation">
         {open ? <X size={20} /> : <Menu size={20} />}
       </button>
@@ -320,19 +400,22 @@ function Header() {
 }
 
 function App() {
+  const typedSummary = useTypewriterText(profile.summary);
+
   return (
     <main id="top">
       <Header />
       <section className="hero">
         <div className="hero-copy">
           <motion.p className="eyebrow" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-            Portfolio / Full-stack development
+            Portfolio
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             {profile.name}
           </motion.h1>
           <motion.p className="hero-summary" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            {profile.summary}
+            {typedSummary}
+            <span className="type-cursor" aria-hidden="true" />
           </motion.p>
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
             <a className="primary-action" href="#projects">
@@ -340,6 +423,9 @@ function App() {
             </a>
             <a className="secondary-action" href={`mailto:${profile.email}`}>
               Contact me
+            </a>
+            <a className="secondary-action" href={profile.resume} target="_blank" rel="noreferrer">
+              Resume <FileBadge size={18} />
             </a>
           </motion.div>
           <motion.div className="hero-stats" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
@@ -363,7 +449,12 @@ function App() {
               <Icon size={24} />
               <h3>{title}</h3>
               <div className="pill-row">
-                {items.map((item) => <span key={item}>{item}</span>)}
+                {items.map((item) => (
+                  <span key={item}>
+                    {skillLogos[item] && <img src={skillLogos[item]} alt="" loading="lazy" />}
+                    {item}
+                  </span>
+                ))}
               </div>
             </article>
           ))}
@@ -387,8 +478,15 @@ function App() {
 
       <Section id="projects" eyebrow="Selected work" title="Projects with product thinking">
         <div className="project-grid">
-          {projects.map(({ title, type, icon: Icon, stack, text, accent }) => (
-            <article className={`project-card ${accent}`} key={title}>
+          {projects.map(({ title, type, icon: Icon, stack, text, accent }, index) => (
+            <motion.article
+              className={`project-card ${accent}`}
+              key={title}
+              initial={{ opacity: 0, y: 34, rotateX: 8 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.55, delay: index * 0.08, ease: 'easeOut' }}
+            >
               <div className="project-top">
                 <Icon size={27} />
                 <span>{type}</span>
@@ -398,32 +496,54 @@ function App() {
               <div className="stack">
                 {stack.map((item) => <span key={item}>{item}</span>)}
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </Section>
 
       <Section id="education" eyebrow="Learning path" title="Education">
         <div className="timeline">
-          {education.map((item) => (
-            <article className="timeline-item" key={item.school}>
+          {education.map((item, index) => (
+            <motion.article
+              className="timeline-item"
+              key={item.school}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -28 : 28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.48, delay: index * 0.09, ease: 'easeOut' }}
+            >
               <GraduationCap size={22} />
               <div>
                 <p>{item.year}</p>
                 <h3>{item.school}</h3>
                 <span>{item.detail} / {item.score}</span>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </Section>
 
       <Section id="contact" eyebrow="Contact" title="Let's build the next useful thing">
         <div className="contact-panel">
-          <a href={`mailto:${profile.email}`}><Mail size={20} /> {profile.email}</a>
-          <a href={`tel:${profile.phone}`}><Phone size={20} /> {profile.phone}</a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} /> LinkedIn</a>
-          <a href={profile.github} target="_blank" rel="noreferrer"><Github size={20} /> GitHub</a>
+          {[
+            { href: `mailto:${profile.email}`, icon: Mail, label: profile.email },
+            { href: `tel:${profile.phone}`, icon: Phone, label: profile.phone },
+            { href: profile.linkedin, icon: Linkedin, label: 'LinkedIn', external: true },
+            { href: profile.github, icon: Github, label: 'GitHub', external: true }
+          ].map(({ href, icon: Icon, label, external }, index) => (
+            <motion.a
+              href={href}
+              key={label}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noreferrer' : undefined}
+              initial={{ opacity: 0, y: 22, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.42, delay: index * 0.07, ease: 'easeOut' }}
+            >
+              <Icon size={20} /> {label}
+            </motion.a>
+          ))}
         </div>
       </Section>
     </main>

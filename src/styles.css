@@ -193,6 +193,29 @@ h3 {
   font-size: clamp(1.03rem, 2vw, 1.28rem);
   line-height: 1.7;
   max-width: 650px;
+  min-height: 6.8em;
+}
+
+.type-cursor {
+  animation: cursor-blink 850ms steps(2, start) infinite;
+  background: #0f766e;
+  display: inline-block;
+  height: 1.15em;
+  margin-left: 4px;
+  transform: translateY(0.18em);
+  width: 3px;
+}
+
+@keyframes cursor-blink {
+  0%,
+  42% {
+    opacity: 1;
+  }
+
+  43%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .hero-actions {
@@ -352,11 +375,18 @@ h3 {
 .certificate-name,
 .certificate-preview article,
 .contact-panel {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(19, 32, 46, 0.1);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.68)),
+    radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.14), transparent 34%),
+    radial-gradient(circle at 86% 10%, rgba(168, 85, 247, 0.1), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.1), transparent 42%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 8px;
-  box-shadow: 0 18px 50px rgba(19, 32, 46, 0.08);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  box-shadow:
+    0 18px 50px rgba(19, 32, 46, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  transition: background 220ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .skill-card:hover,
@@ -366,24 +396,64 @@ h3 {
 .certificate-name:hover,
 .certificate-preview article:hover {
   border-color: rgba(0, 212, 255, 0.42);
-  box-shadow: 0 28px 72px rgba(15, 23, 42, 0.14);
+  box-shadow:
+    0 28px 72px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(56, 189, 248, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
   transform: translateY(-7px);
 }
 
 .skill-card {
   min-height: 220px;
+  overflow: hidden;
   padding: 22px;
+  position: relative;
+}
+
+.skill-card::before,
+.experience-panel::before,
+.certificate-board::before {
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.64), transparent 72%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-120%);
+  transition: transform 620ms ease;
+}
+
+.skill-card:hover::before,
+.experience-panel:hover::before,
+.certificate-board:hover::before {
+  transform: translateX(120%);
 }
 
 .skill-card svg {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  border-radius: 8px;
   color: #0f766e;
+  height: 48px;
   margin-bottom: 22px;
-  transition: color 180ms ease, transform 180ms ease;
+  padding: 11px;
+  position: relative;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  width: 48px;
+  z-index: 1;
 }
 
 .skill-card:hover svg {
+  background: #101827;
   color: #6d28d9;
   transform: rotate(-8deg) scale(1.12);
+}
+
+.skill-card h3,
+.skill-card .pill-row,
+.experience-panel > *,
+.certificate-board > * {
+  position: relative;
+  z-index: 1;
 }
 
 .pill-row,
@@ -395,13 +465,29 @@ h3 {
 
 .pill-row span,
 .stack span {
+  align-items: center;
   background: #edf4f0;
   border-radius: 999px;
   color: #405064;
+  display: inline-flex;
   font-size: 0.82rem;
   font-weight: 750;
+  gap: 7px;
+  min-height: 34px;
   padding: 7px 10px;
   transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.pill-row img {
+  display: block;
+  height: 19px;
+  object-fit: contain;
+  transition: transform 180ms ease;
+  width: 19px;
+}
+
+.pill-row span:hover img {
+  transform: rotate(-7deg) scale(1.12);
 }
 
 .pill-row span:hover,
@@ -416,7 +502,9 @@ h3 {
   display: grid;
   gap: 28px;
   grid-template-columns: 0.65fr 1.35fr;
+  overflow: hidden;
   padding: clamp(22px, 4vw, 34px);
+  position: relative;
 }
 
 .experience-panel p,
@@ -443,7 +531,9 @@ h3 {
   display: grid;
   gap: 18px;
   grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
+  overflow: hidden;
   padding: clamp(18px, 3vw, 24px);
+  position: relative;
 }
 
 .certificate-list {
@@ -459,6 +549,7 @@ h3 {
   gap: 12px;
   min-height: 70px;
   padding: 16px;
+  position: relative;
   text-align: left;
 }
 
@@ -474,7 +565,9 @@ h3 {
 }
 
 .certificate-name.active {
-  background: linear-gradient(135deg, #13202e, #0f766e);
+  background:
+    linear-gradient(135deg, #13202e, #0f766e),
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.28), transparent 34%);
   color: #ffffff;
 }
 
@@ -573,48 +666,71 @@ h3 {
 }
 
 .project-card {
+  backdrop-filter: blur(18px);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.62)),
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.18), transparent 32%),
+    radial-gradient(circle at 92% 8%, rgba(168, 85, 247, 0.13), transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.11), transparent 40%);
+  border-color: rgba(255, 255, 255, 0.78);
   min-height: 430px;
   overflow: hidden;
   padding: 24px;
   position: relative;
+  transform-style: preserve-3d;
 }
 
 .project-card::after {
-  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.9), transparent 34%);
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.96), transparent 31%),
+    linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.56), transparent 68%);
   content: "";
-  height: 180px;
-  opacity: 0;
+  inset: 0;
+  opacity: 0.28;
   position: absolute;
-  right: -70px;
-  top: -70px;
-  transition: opacity 180ms ease, transform 180ms ease;
-  width: 180px;
+  transform: translateX(-42%);
+  transition: opacity 240ms ease, transform 720ms ease;
 }
 
 .project-card:hover::after {
-  opacity: 0.75;
-  transform: scale(1.2);
+  opacity: 0.86;
+  transform: translateX(42%);
 }
 
 .project-card::before {
+  animation: project-accent-flow 5s ease-in-out infinite;
   content: "";
-  height: 5px;
+  height: 6px;
   left: 0;
   position: absolute;
   right: 0;
   top: 0;
+  z-index: 1;
+}
+
+@keyframes project-accent-flow {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: translateX(-8%);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(8%);
+  }
 }
 
 .project-card.green::before {
-  background: #22c55e;
+  background: linear-gradient(90deg, #22c55e, #38bdf8, #22c55e);
 }
 
 .project-card.blue::before {
-  background: #38bdf8;
+  background: linear-gradient(90deg, #38bdf8, #6d28d9, #38bdf8);
 }
 
 .project-card.amber::before {
-  background: #f59e0b;
+  background: linear-gradient(90deg, #f59e0b, #22c55e, #f59e0b);
 }
 
 .project-top {
@@ -625,15 +741,43 @@ h3 {
   font-weight: 850;
   justify-content: space-between;
   margin-bottom: 34px;
+  position: relative;
+  z-index: 1;
 }
 
 .project-top svg {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(19, 32, 46, 0.09);
+  border-radius: 8px;
   color: #13202e;
-  transition: transform 180ms ease;
+  height: 48px;
+  padding: 10px;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  width: 48px;
+}
+
+.project-top span {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(19, 32, 46, 0.08);
+  border-radius: 999px;
+  padding: 7px 11px;
 }
 
 .project-card:hover .project-top svg {
-  transform: translateY(-3px) scale(1.12);
+  background: #101827;
+  color: #ffffff;
+  transform: translateY(-5px) rotate(-7deg) scale(1.08);
+}
+
+.project-card h3,
+.project-card p,
+.project-card .stack {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card h3 {
+  font-size: 1.34rem;
 }
 
 .project-card p {
@@ -644,20 +788,79 @@ h3 {
 
 .timeline {
   display: grid;
-  gap: 14px;
+  gap: 16px;
+  position: relative;
+}
+
+.timeline::before {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0), rgba(15, 118, 110, 0.34), rgba(168, 85, 247, 0));
+  content: "";
+  left: 31px;
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
 }
 
 .timeline-item {
   align-items: flex-start;
+  backdrop-filter: blur(18px);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.66)),
+    radial-gradient(circle at 10% 18%, rgba(34, 197, 94, 0.15), transparent 34%),
+    radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.12), transparent 32%);
   display: flex;
   gap: 16px;
-  padding: 20px;
+  overflow: hidden;
+  padding: 22px 22px 22px 20px;
+  position: relative;
+}
+
+.timeline-item::after {
+  background: radial-gradient(circle at 16px 18px, rgba(255, 255, 255, 0.92), transparent 58%);
+  content: "";
+  height: 120px;
+  left: -42px;
+  opacity: 0;
+  position: absolute;
+  top: -48px;
+  transition: opacity 220ms ease, transform 260ms ease;
+  width: 120px;
+}
+
+.timeline-item:hover::after {
+  opacity: 1;
+  transform: scale(1.24);
 }
 
 .timeline-item svg,
 .certificate-name svg {
   color: #0f766e;
   flex: 0 0 auto;
+}
+
+.timeline-item svg {
+  background: #ffffff;
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 14px 28px rgba(15, 118, 110, 0.12);
+  height: 42px;
+  padding: 9px;
+  position: relative;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  width: 42px;
+  z-index: 1;
+}
+
+.timeline-item:hover svg {
+  background: #0f766e;
+  color: #ffffff;
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.timeline-item div {
+  position: relative;
+  z-index: 1;
 }
 
 .timeline-item span {
@@ -672,25 +875,70 @@ h3 {
 }
 
 .contact-panel {
+  backdrop-filter: blur(18px);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(248, 250, 252, 0.58)),
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.15), transparent 34%),
+    radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.1), transparent 32%),
+    radial-gradient(circle at 55% 100%, rgba(34, 197, 94, 0.12), transparent 40%);
   display: grid;
-  gap: 1px;
+  gap: 12px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  overflow: hidden;
+  overflow: visible;
+  padding: 12px;
 }
 
 .contact-panel a {
-  background: rgba(255, 255, 255, 0.54);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.66)),
+    linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(19, 32, 46, 0.08);
+  border-radius: 8px;
   color: #13202e;
   font-weight: 800;
   min-width: 0;
   overflow-wrap: anywhere;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.contact-panel a::before {
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.76), transparent);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-115%);
+  transition: transform 520ms ease;
+}
+
+.contact-panel a svg {
+  background: #101827;
+  border-radius: 8px;
+  color: #ffffff;
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 9px;
+  position: relative;
+  transition: background 180ms ease, transform 180ms ease;
+  width: 38px;
 }
 
 .contact-panel a:hover {
   background: #ffffff;
+  border-color: rgba(15, 118, 110, 0.3);
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.13);
   color: #0f766e;
-  transform: translateY(-3px);
+  transform: translateY(-6px);
+}
+
+.contact-panel a:hover::before {
+  transform: translateX(115%);
+}
+
+.contact-panel a:hover svg {
+  background: #0f766e;
+  transform: rotate(-8deg) scale(1.08);
 }
 
 @media (max-width: 1040px) {
