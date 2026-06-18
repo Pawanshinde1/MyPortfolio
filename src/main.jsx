@@ -2,13 +2,15 @@ import React, { Suspense, memo, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, OrbitControls, Stars } from '@react-three/drei';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Award,
   BriefcaseBusiness,
   Code2,
   Database,
+  ExternalLink,
+  FileBadge,
   GraduationCap,
   Github,
   Linkedin,
@@ -32,7 +34,7 @@ const profile = {
     'I build clean full-stack web apps, AI-assisted workflows, and data-driven dashboards with React, Java, Python, SQL, and modern backend foundations.'
 };
 
-const navItems = ['skills', 'experience', 'projects', 'education', 'contact'];
+const navItems = ['skills', 'certificates', 'experience', 'projects', 'education', 'contact'];
 
 const heroStats = [
   { value: '8.17', label: 'B.Tech CGPA' },
@@ -110,8 +112,24 @@ const experience = {
 };
 
 const certifications = [
-  'AWS Academy Graduate - Cloud Foundations, AWS Academy',
-  'CCNA - Introduction to Networks, Cisco Networking Academy'
+  {
+    name: 'AWS Academy Graduate - Cloud Foundations',
+    issuer: 'AWS Academy',
+    year: '2024',
+    file: '/certificates/aws-cloud-foundations.pdf'
+  },
+  {
+    name: 'CCNA - Introduction to Networks',
+    issuer: 'Cisco Networking Academy',
+    year: '2024',
+    file: '/certificates/ccna-introduction-to-networks.pdf'
+  },
+  {
+    name: 'Full Stack Development Certificate',
+    issuer: 'Add your certificate issuer',
+    year: '2025',
+    file: '/certificates/full-stack-development.pdf'
+  }
 ];
 
 function HeroModel() {
@@ -228,6 +246,56 @@ const Section = memo(function Section({ id, eyebrow, title, children }) {
   );
 });
 
+function Certificates() {
+  const [activeCertificate, setActiveCertificate] = useState(certifications[0]);
+
+  return (
+    <Section id="certificates" eyebrow="Certificates" title="Credentials and achievements">
+      <div className="certificate-board">
+        <div className="certificate-list">
+          {certifications.map((certificate) => {
+            const isActive = activeCertificate.name === certificate.name;
+
+            return (
+              <button
+                className={isActive ? 'certificate-name active' : 'certificate-name'}
+                key={certificate.name}
+                type="button"
+                onClick={() => setActiveCertificate(certificate)}
+              >
+                <Award size={20} />
+                <span>{certificate.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="certificate-preview" aria-live="polite">
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={activeCertificate.name}
+              initial={{ opacity: 0, y: 22, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -16, scale: 0.96 }}
+              transition={{ duration: 0.34, ease: 'easeOut' }}
+            >
+              <div className="certificate-icon">
+                <FileBadge size={34} />
+              </div>
+              <p>{activeCertificate.year}</p>
+              <h3>{activeCertificate.name}</h3>
+              <span>{activeCertificate.issuer}</span>
+              <a className="certificate-open" href={activeCertificate.file} target="_blank" rel="noreferrer">
+                Open certificate <ExternalLink size={18} />
+              </a>
+            </motion.article>
+          </AnimatePresence>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
   const links = useMemo(
@@ -302,6 +370,8 @@ function App() {
         </div>
       </Section>
 
+      <Certificates />
+
       <Section id="experience" eyebrow="Experience" title="Software engineering foundation">
         <article className="experience-panel">
           <div>
@@ -333,7 +403,7 @@ function App() {
         </div>
       </Section>
 
-      <Section id="education" eyebrow="Learning path" title="Education and certifications">
+      <Section id="education" eyebrow="Learning path" title="Education">
         <div className="timeline">
           {education.map((item) => (
             <article className="timeline-item" key={item.school}>
@@ -344,11 +414,6 @@ function App() {
                 <span>{item.detail} / {item.score}</span>
               </div>
             </article>
-          ))}
-        </div>
-        <div className="cert-list">
-          {certifications.map((cert) => (
-            <div key={cert}><Award size={19} /> {cert}</div>
           ))}
         </div>
       </Section>
